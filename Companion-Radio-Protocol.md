@@ -138,6 +138,9 @@ App sends to radio to set new state of a single custom variable, with name:value
 
 App sends to radio to to query if the last advert path for a given contact is known. Responds with either RESP_CODE_ADVERT_PATH(22), or RESP_CODE_ERR if not found/known.
 
+**CMD_GET_TUNING_PARAMS** (43)
+
+App sends to radio to retrieve the current airtime-factor and rx-delay settings. Responds with RESP_CODE_TUNING_PARAMS, which has same structure as the CMD_SET_TUNING_PARAMS frame.
 
 ## Push Notifications
 
@@ -417,7 +420,7 @@ CMD_SET_RADIO_TX_POWER {
 ```
 
 ```
-CMD_SET_TUNING_PARAMS {
+CMD_SET_TUNING_PARAMS {    // RESP_CODE_TUNING_PARAMS uses same
   code: byte,   // constant 21
   rxdelay_base: uint32,    // rxdelay * 1000
   airtime_factor: uint32   // airtime factor * 1000
