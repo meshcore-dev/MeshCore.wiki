@@ -124,7 +124,7 @@ App sends to radio to initiate a TRACE packet to follow a given path, and collec
 
 **CMD_SEND_TELEMETRY_REQ** (39)
 
-App sends to radio to send a telemetry request to given node. Responds with RESP_CODE_SENT(6) (along with estimated timeout) or RESP_CODE_ERR(1). When telemetry is received, PUSH_CODE_TELEMETRY_RESPONSE(0x8B) is sent to app.
+App sends to radio to send a telemetry request to given node. Responds with RESP_CODE_SENT(6) (along with estimated timeout) or RESP_CODE_ERR(1). When telemetry is received, PUSH_CODE_BINARY_RESPONSE(0x8B) is sent to app.  (NOTE: newer CMD_SEND_BINARY_REQ (50) can be used instead of this)
 
 **CMD_GET_CUSTOM_VARS** (40)
 
@@ -142,6 +142,11 @@ App sends to radio to to query if the last advert path for a given contact is kn
 
 App sends to radio to retrieve the current airtime-factor and rx-delay settings. Responds with RESP_CODE_TUNING_PARAMS, which has same structure as the CMD_SET_TUNING_PARAMS frame.
 
+**CMD_SEND_BINARY_REQ** (50)
+
+App sends to radio to send a binary request to given node. Responds with RESP_CODE_SENT(6) (along with estimated timeout) or RESP_CODE_ERR(1). When response is received, PUSH_CODE_BINARY_RESPONSE(0x8B) is sent to app.
+
+
 ## Push Notifications
 
 These can be pushed to the app at any time:
@@ -155,7 +160,7 @@ These can be pushed to the app at any time:
 * PUSH_CODE_STATUS_RESPONSE (0x87)  - sent when a status response is received.
 * PUSH_CODE_TRACE_DATA (0x89)  - sent when a TRACE packet is received which has reached end of its given path.
 * PUSH_CODE_NEW_ADVERT (0x8A)  - sent when manual_add_contacts=1 and a new contact advert is received. Same format as RESP_CODE_CONTACT.
-* PUSH_CODE_TELEMETRY_RESPONSE (0x8B)  - sent when a telemetry response is received.
+* PUSH_CODE_BINARY_RESPONSE (0x8B)  - sent when a binary response (including telemetry) is received.
 
 ## Frame Formats/Structures
 
@@ -367,7 +372,7 @@ CMD_SEND_CHANNEL_TXT_MSG {
 RESP_CODE_SENT {
   code: byte,   // constant 6
   type: byte,    // how it was sent: 1 = flood, 0 = direct
-  expected_ack_code: bytes(4),
+  expected_ack_or_tag: bytes(4),
   suggested_timeout: uint32   // estimated round-trip timeout, in milliseconds
 }
 ```
@@ -506,11 +511,11 @@ CMD_SEND_TELEMETRY_REQ {
 ```
 
 ```
-PUSH_CODE_TELEMETRY_RESPONSE {
+PUSH_CODE_BINARY_RESPONSE {
   code: byte,    // constant 0x8B
   reserved: byte,   // zero
   pub_key_prefix: bytes(6),     // public key prefix (first 6 bytes)
-  LPP_sensor_data:   bytes     // remainder of frame
+  response_data:   bytes     // remainder of frame
 }
 ```
 
@@ -567,6 +572,15 @@ RESP_CODE_ADVERT_PATH {
   path:   bytes(path_len)
 }
 ```
+
+```
+CMD_SEND_BINARY_REQ {
+  code: byte,    // constant: 50
+  pub_key: bytes(32)   // public key of contact to send request to
+  request_code_and_params: bytes    // remainder of frame
+}
+```
+
 
 ## Constants
 
