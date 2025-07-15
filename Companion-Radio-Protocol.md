@@ -146,6 +146,10 @@ App sends to radio to retrieve the current airtime-factor and rx-delay settings.
 
 App sends to radio to send a binary request to given node. Responds with RESP_CODE_SENT(6) (along with TAG + estimated timeout) or RESP_CODE_ERR(1). When response is received, PUSH_CODE_BINARY_RESPONSE(0x8C) is sent to app.
 
+**CMD_FACTORY_RESET** (51)
+
+App sends to radio to erase the flash file system. Command should have the ASCII bytes "reset" following the command code.
+
 
 ## Push Notifications
 
