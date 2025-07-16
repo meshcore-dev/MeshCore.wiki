@@ -77,6 +77,16 @@ set int.thresh {db}
 Sets the Interference Threshold (in DB). Default is 14. Set to 0 to disable channel interference detection.
 
 ```
+set agc.reset.interval {seconds}
+```
+Sets the interval to reset the Auto Gain Controller. Set to 0 to disable.
+
+```
+set multi.acks {0|1}
+```
+Enables or disables the 'double ACKs' feature.
+
+```
 set advert.interval {minutes}
 ```
 Sets the timer interval in minutes to send a local (zero-hop) advertisement packet. Set to 0 to disable.
