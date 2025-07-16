@@ -209,7 +209,7 @@ RESP_CODE_SELF_INFO {
   public_key: bytes(32),
   adv_lat: int32,   // advert latitude * 1E6
   adv_lon: int32,   // advert longitude * 1E6
-  reserved: byte,
+  multi_acks: byte,     // 0 = no extra ACKs, 1 = send extra ACK
   advert_loc_policy: byte,    // 0 = don't share, 1 = share
   telemetry_modes: byte,    // bits: 0..1 = Base mode, bits: 2..3 = Location mode. (modes: 0 = DENY, 1 = apply contact.flags, 2 = ALLOW ALL)
   manual_add_contacts: byte,    // 0 or 1
@@ -442,8 +442,9 @@ CMD_SET_TUNING_PARAMS {    // RESP_CODE_TUNING_PARAMS uses same
 CMD_SET_OTHER_PARAMS {
   code: byte,   // constant 38
   manual_add_contacts: byte,    // 0 or 1
-  telemetry_modes: byte      // v5+ (optional)
-  advert_loc_policy: byte    // v5+ (optional)
+  telemetry_modes: byte,      // v5+ (optional)
+  advert_loc_policy: byte,    // v5+ (optional)
+  multi_acks: byte            // v7+ (optional)   0 = no extra ACKs, 1 = send extra ACK
 }
 ```
 
