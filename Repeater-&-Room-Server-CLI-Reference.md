@@ -151,6 +151,11 @@ clear stats
 ```
 Resets various stats counters to zero.
 
+```
+tempradio {freq},{bw},{sf},{cr},{minutes}
+```
+Sets temporary radio params for the given number of {minutes}, reverting to original radio params afterward. (does NOT save to preferences).
+
 
 ## Commands only via T-Deck
 ```
