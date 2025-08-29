@@ -147,6 +147,11 @@ neighbors
 (Repeater only) Shows a list of other repeater nodes heard via zero-hop adverts. Each line is {id-prefix-hex}:{timestamp}:{snr-times-4}
 
 ```
+neighbor.remove {pubkey-prefix}
+```
+(Repeater only) Removes first matching entry (by pubkey prefix (hex)), from neighbors list.
+
+```
 clear stats
 ```
 Resets various stats counters to zero.
