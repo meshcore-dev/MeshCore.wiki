@@ -122,6 +122,21 @@ set radio {freq},{bw},{sf},{cr}
 Sets completely new radio params, and saves to preferences. Requires a "reboot" command to apply.
 
 ```
+set rxdelay {base}
+```
+Sets (experimental) base (must be > 1 for effect) for applying slight delay to received packets, based on signal strength/score. Set to 0 to disable.
+
+```
+set txdelay {factor}
+```
+Sets a factor multiplied with time-on-air for a flood-mode packet and with a randomized slot system, to delay its forwarding. (to decrease likelihood of collisions)
+
+```
+set direct.txdelay {factor}
+```
+Same as txdelay, but for applying a random delay to the forwarding of direct-mode packets.
+
+```
 log start
 ```
 Starts packet logging to file system.
