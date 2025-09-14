@@ -489,6 +489,8 @@ PUSH_CODE_LOGIN_SUCCESS {
   code: byte,    // constant 0x85
   permissions: byte,     // is_admin if lowest bit is 1
   pub_key_prefix: bytes(6)     // public key prefix (first 6 bytes)
+  tag: int32,
+  new_permissions: byte     // V7+
 }
 ```
 
