@@ -142,6 +142,36 @@ set direct.txdelay {factor}
 Same as txdelay, but for applying a random delay to the forwarding of direct-mode packets.
 
 ```
+set bridge.enabled {on|off}
+```
+Enable/Disable bridge.
+
+```
+set bridge.delay {0-10000}
+```
+Set delay before retransmitting packets.
+
+```
+set bridge.source {rx|tx}
+```
+Choose wether the bridge will retransmit received packets or transmitted packets.
+
+```
+set bridge.baud {speed}
+```
+Set serial link baudrate for rs232 bridges.
+
+```
+set bridge.secret {shared-secret}
+```
+Set bridge secret for espnow bridges.
+
+```
+get bridge.type
+```
+Gets bridge type `none, rs232, espnow`
+
+```
 log start
 ```
 Starts packet logging to file system.
