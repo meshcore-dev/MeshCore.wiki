@@ -186,6 +186,42 @@ setperm {pubkey-hex} {permissions}
 ```
 Modifies the ACL. Removes matching entry (by pubkey prefix) if 'permissions' is zero. Adds new entry if pubkey-hex is full length and is not currently in ACL. Updates entry by matching pubkey prefix. Permission bits vary per firmware role, but low 2 bits are: 0 (Guest), 1 (Read only), 2 (Read write), 3 (Admin)
 
+### GPS management
+
+`gps` command has been introduced to manage location related topics.
+
+```
+gps
+```
+Gives status of gps. When gps is off, it replies only `off`, if on it replies with `on, {status}, {fix}, {sat count}`  
+
+```
+gps {on|off}
+```
+Toggles gps power state.
+
+```
+gps sync
+```
+Syncs node time with gps clock.
+
+```
+gps setloc
+```
+Sets node's position to gps coordinates and save preferences.
+
+```
+gps advert
+```
+Gives location advert configuration of the node:
+* `none`: don't include location in adverts
+* `share`: share gps location (from SensorManager)
+* `prefs`: advert the location stored in preferences
+
+```
+gps advert {none|share|prefs}
+```
+Sets location advert configuration.
 
 ## Commands only via T-Deck
 ```
