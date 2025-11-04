@@ -49,6 +49,7 @@ App sends to update the lat/lon for this node, as used in the advertisement pack
 **CMD_SYNC_NEXT_MESSAGE** (10)
 
 App sends to get the next text message from the radio's message queue. (these can queue up even while the app is disconnected) If queue is empty, replies with RESP_CODE_NO_MORE_MESSAGES(10). Otherwise, either a RESP_CODE_CONTACT_MSG_RECV(7) or RESP_CODE_CHANNEL_MSG_RECV(8) is returned. After processing these, the app would typically send another CMD_SYNC_NEXT_MESSAGE request to pull the next from queue, etc. Also, app should send this request upon getting the _push_ notification PUSH_CODE_MSG_WAITING(0x83).
+Ver 3+ app clients receive newer response frames: RESP_CODE_CONTACT_MSG_RECV_V3(16) and RESP_CODE_CHANNEL_MSG_RECV_V3(17).
 
 **CMD_ADD_UPDATE_CONTACT** (9)
 
@@ -402,8 +403,34 @@ RESP_CODE_CONTACT_MSG_RECV {
 ```
 
 ```
+RESP_CODE_CONTACT_MSG_RECV_V3 {
+  code: byte,   // constant 16
+  snr: byte,     // SNR*4
+  reserved: bytes(2),   // zeroes
+  pubkey_prefix: bytes(6),     // just first 6 bytes of sender's public key
+  path_len: byte,     // 0xFF if was sent direct, otherwise hop count for flood-mode
+  txt_type: byte,     // one of TXT_TYPE_*  (0 = plain)
+  sender_timestamp: uint32,
+  text: varchar    // remainder of frame  
+}
+```
+
+```
 RESP_CODE_CHANNEL_MSG_RECV {
   code: byte,   // constant 8
+  channel_idx: byte,   // reserved (0 for now, ie. 'public')
+  path_len: byte,     // 0xFF if was sent direct, otherwise hop count for flood-mode
+  txt_type: byte,     // one of TXT_TYPE_*  (0 = plain)
+  sender_timestamp: uint32,
+  text: varchar    // remainder of frame  
+}
+```
+
+```
+RESP_CODE_CHANNEL_MSG_RECV_V3 {
+  code: byte,   // constant 17
+  snr: byte,     // SNR*4
+  reserved: bytes(2),   // zeroes
   channel_idx: byte,   // reserved (0 for now, ie. 'public')
   path_len: byte,     // 0xFF if was sent direct, otherwise hop count for flood-mode
   txt_type: byte,     // one of TXT_TYPE_*  (0 = plain)
