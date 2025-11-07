@@ -28,6 +28,11 @@ get acl
 ```
 Show list of authorised nodes in the Access Control List.
 
+```
+region
+```
+Show list/hierarchy of defined regions and current permissions.
+
 
 ## Commands via Serial or Remote
 
@@ -215,6 +220,61 @@ Sets temporary radio params for the given number of {minutes}, reverting to orig
 setperm {pubkey-hex} {permissions}
 ```
 Modifies the ACL. Removes matching entry (by pubkey prefix) if 'permissions' is zero. Adds new entry if pubkey-hex is full length and is not currently in ACL. Updates entry by matching pubkey prefix. Permission bits vary per firmware role, but low 2 bits are: 0 (Guest), 1 (Read only), 2 (Read write), 3 (Admin)
+
+### Region management (repeater only)
+
+`region` commands have been introduced to manage region definitions and permissions.
+
+```
+region
+```
+(serial only) Lists all defined regions and current flood permissions.  
+
+```
+region load
+```
+NOTE: this is a special multi-command invocation. Each subsequent command is a region name (indented with spaces to indicate parent hierarchy, with one space at minimum). Terminated by sending a blank line/command.
+
+```
+region get {* | name-prefix}
+```
+Searches for region with given name prefix (or '*' for the global scope). Replies with "-> {region-name} ({parent-name}) {'F'}"
+
+```
+region put {name} {* | parent-name-prefix}
+```
+Adds or updates a region definition with given name.
+
+```
+region remove {name}
+```
+Removes a region definition with given name. (must match exactly, and have no child regions)
+
+```
+region allowf {* | name-prefix}
+```
+Sets the 'F'lood permission for the given region. ('*' for the global/legacy scope)
+
+```
+region denyf {* | name-prefix}
+```
+Removes the 'F'lood permission for the given region. (NOTE: at this stage NOT advised to use this on the global/legacy scope!!)
+
+```
+region home
+```
+Replies with the current 'home' region. (Note applied anywhere yet, reserved for future)
+
+```
+region home {* | name-prefix}
+```
+Sets the 'home' region.
+
+```
+region save
+```
+Persists the region list/map to storage.
+
 
 ### GPS management
 
