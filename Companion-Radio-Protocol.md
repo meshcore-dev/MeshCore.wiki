@@ -654,6 +654,7 @@ PUSH_CODE_CONTROL_DATA {
 }
 ```
 
+```
 RESP_CODE_STATS {
   code: byte,   // constant 24
   sub_type: byte,    // 0=CORE, 1=RADIO, 2=PACKETS
@@ -679,6 +680,7 @@ RESP_CODE_STATS {
     num_recv_direct: uint32,
   }
 }
+```
 
 ## Constants
 
