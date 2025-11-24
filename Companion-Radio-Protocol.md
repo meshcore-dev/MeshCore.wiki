@@ -151,6 +151,14 @@ App sends to radio to send a binary request to given node. Responds with RESP_CO
 
 App sends to radio to erase the flash file system. Command should have the ASCII bytes "reset" following the command code.
 
+**CMD_SEND_CONTROL_DATA** (55)
+
+App sends to radio to transmit a packet with PAYLOAD_TYPE_CONTROL with given payload. Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1).
+
+**CMD_GET_STATS** (56)
+
+App sends to radio to retrieve statistics. Command code is followed by a sub-type byte: 0=CORE, 1=RADIO, 2=PACKETS. Responds with RESP_CODE_STATS (24).
+
 
 ## Push Notifications
 
@@ -167,6 +175,7 @@ These can be pushed to the app at any time:
 * PUSH_CODE_NEW_ADVERT (0x8A)  - sent when manual_add_contacts=1 and a new contact advert is received. Same format as RESP_CODE_CONTACT.
 * PUSH_CODE_TELEMETRY_RESPONSE (0x8B)  - sent when a telemetry response is received.
 * PUSH_CODE_BINARY_RESPONSE (0x8C)  - sent when a binary response is received. (NOTE: matched by TAG)
+* PUSH_CODE_CONTROL_DATA (0x8E)  - sent when a CONTROL packet is received
 
 ## Frame Formats/Structures
 
@@ -625,6 +634,51 @@ CMD_SEND_BINARY_REQ {
 }
 ```
 
+```
+CMD_SEND_CONTROL_DATA {
+  code: byte,   // constant 55
+  flags: byte,    // must be zero
+  sub_type: byte,       // 0x80 = DISCOVER_REQ
+  payload: bytes     // remainder of frame
+}
+```
+
+```
+PUSH_CODE_CONTROL_DATA {
+  code: byte,     // constant 0x8E
+  SNR_mult_4: signed-byte,     // SNR * 4
+  RSSI: signed-byte,
+  path_len: byte,     // (always zero at present)
+  path:  bytes(path_len),    // (optional) skip if path_len is 0
+  payload: bytes     // remainder of frame  
+}
+```
+
+RESP_CODE_STATS {
+  code: byte,   // constant 24
+  sub_type: byte,    // 0=CORE, 1=RADIO, 2=PACKETS
+  VARIANT {   // sub_type=0
+    batt_millivolts: int16,
+    uptime_secs: uint32,
+    err_flags: uint16,
+    queue_len: byte
+  }
+  VARIANT {   // sub_type=1
+    noise_floor: int16,
+    last_rssi:  int8,
+    last_snr: int8,   // SNR x 4
+    tx_air_time: uint32,   // seconds
+    rx_air_time: uint32   // seconds
+  }
+  VARIANT {   // sub_type=2
+    num_recv_packets: uint32,
+    num_sent_packets: uint32,
+    num_sent_flood: uint32,
+    num_sent_direct: uint32,
+    num_recv_flood: uint32,
+    num_recv_direct: uint32,
+  }
+}
 
 ## Constants
 
