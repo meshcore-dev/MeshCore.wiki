@@ -36,6 +36,8 @@ Show list/hierarchy of defined regions and current permissions.
 
 ## Commands via Serial or Remote
 
+NOTE: for the various "set ..." commands, there is also a "get ..." command.
+
 ```
 advert
 ```
@@ -170,6 +172,11 @@ Set serial link baudrate for rs232 bridges.
 set bridge.secret {shared-secret}
 ```
 Set bridge secret for espnow bridges.
+
+```
+set adc.multiplier {factor}
+```
+Sets custom factor to adjust reported battery voltage (only supported on select boards).
 
 ```
 get bridge.type
