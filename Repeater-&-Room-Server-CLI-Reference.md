@@ -320,6 +320,21 @@ gps advert {none|share|prefs}
 ```
 Sets location advert configuration.
 
+### Power management (repeater only)
+
+`powersaving` commands have been introduced (from v1.12.0 onwards).
+
+```
+powersaving {on|off}
+```
+Changes the current power saving mode. (persisted to prefs)
+
+```
+powersaving
+```
+Returns the current power saving mode. (on or off)
+
+
 ## Commands only via T-Deck
 ```
 clock sync
