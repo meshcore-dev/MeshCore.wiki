@@ -49,6 +49,11 @@ reboot
 Reboots the device. (note, you'll prob get 'Timeout' which is normal)
 
 ```
+clkreboot
+```
+Resets the internal clock, then reboots the device. (note, you'll prob get 'Timeout' which is normal)
+
+```
 clock
 ```
 Displays current time per device's clock.
