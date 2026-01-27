@@ -119,6 +119,11 @@ set name {name}
 Sets the advertisement name.
 
 ```
+set owner.info {info}
+```
+(Since ver 1.12.+) Sets owner information. (Note: '|' characters get translated to newline chars when displayed)
+
+```
 set lat {latitude}
 ```
 Sets the advertisement map latitude. (decimal degrees)
@@ -276,6 +281,11 @@ Replies with the current 'home' region. (Note applied anywhere yet, reserved for
 region home {* | name-prefix}
 ```
 Sets the 'home' region.
+
+```
+region list {allowed|denied}
+```
+(since ver 1.12.+) Lists names of configured regions, filtering either just ones with flood permission, or those that do NOT have flood permission.
 
 ```
 region save
