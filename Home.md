@@ -1,3 +1,4 @@
-## Welcome to the MeshCore wiki!
+The MeshCore Wiki is being replaced.
 
-<placeholder>
+Please see new documentation here:
+- https://github.com/meshcore-dev/MeshCore/tree/main/docs
