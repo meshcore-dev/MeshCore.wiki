@@ -1,3 +1,11 @@
+# Moved
+
+CLI documentation has moved to: [docs/cli_commands.md](https://github.com/meshcore-dev/MeshCore/blob/main/docs/cli_commands.md)
+
+Information below may be inaccurate.
+
+---
+
 You can configure both Repeater and Room Server devices either via Serial (and terminal app/putty/Serial Monitor), or via the T-Deck CLI screen.
 
 ## Serial-only commands:
