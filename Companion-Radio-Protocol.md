@@ -159,6 +159,9 @@ App sends to radio to transmit a packet with PAYLOAD_TYPE_CONTROL with given pay
 
 App sends to radio to retrieve statistics. Command code is followed by a sub-type byte: 0=CORE, 1=RADIO, 2=PACKETS. Responds with RESP_CODE_STATS (24).
 
+**CMD_GET_ALLOWED_REPEAT_FREQ** (60)
+
+App sends to radio to get list of allowed frequency ranges which off-grid/client-repeat mode is allowed. Responds with RESP_ALLOWED_REPEAT_FREQ (26).
 
 ## Push Notifications
 
@@ -454,7 +457,8 @@ CMD_SET_RADIO_PARAMS {
   radio_freq: uint32,    // freq * 1000
   radio_bw: uint32,      // bandwidth(khz) * 1000
   radio_sf: byte,        // spreading factor
-  radio_cr: byte         // coding rate
+  radio_cr: byte,         // coding rate
+  repeat_mode: byte       // (since ver 9+) boolean, enable off-grid (client repeat) mode
 }
 ```
 
@@ -678,6 +682,16 @@ RESP_CODE_STATS {
     num_sent_direct: uint32,
     num_recv_flood: uint32,
     num_recv_direct: uint32,
+  }
+}
+```
+
+```
+RESP_ALLOWED_REPEAT_FREQ {
+  code: byte,   // constant 26
+  ranges: ARRAY OF {      // remainder of frame
+    lower_freq: uint32,      // Freq * 1000
+    upper_freq: uint32       // Freq * 1000
   }
 }
 ```
