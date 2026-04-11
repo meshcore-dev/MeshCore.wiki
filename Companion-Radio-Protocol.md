@@ -1,3 +1,9 @@
+## Moved
+
+Documentation now moved to [https://docs.meshcore.io/companion_protocol/](https://docs.meshcore.io/companion_protocol/)
+
+Info below may be outdated.
+
 ## Intro
 
 In the `examples/companion_radio` folder is a firmware project within MeshCore, for a radio to act as companion to external apps, either mobile, web or whatever.
