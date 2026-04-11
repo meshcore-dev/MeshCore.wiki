@@ -1,6 +1,6 @@
 # Moved
 
-CLI documentation has moved to: [docs/cli_commands.md](https://github.com/meshcore-dev/MeshCore/blob/main/docs/cli_commands.md)
+CLI documentation has moved to: [docs.meshcore.io/cli_commands](https://docs.meshcore.io/cli_commands/)
 
 Information below may be inaccurate.
 
