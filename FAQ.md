@@ -1,6 +1,6 @@
 # Moved
 
-Now [HERE](https://github.com/ripplebiz/MeshCore/blob/main/docs/faq.md)
+Now [https://docs.meshcore.io/faq/](https://docs.meshcore.io/faq/)
 
 
     
